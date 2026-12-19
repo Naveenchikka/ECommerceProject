@@ -1,0 +1,15 @@
+# Compiled Java files
+*.class
+*.jar
+
+# Default IDE build output folders
+bin/
+out/
+
+# IDE configuration files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
