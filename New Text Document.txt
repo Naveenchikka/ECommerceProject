@@ -1,0 +1,4 @@
+GUIDE ME IN TEXT WORDS. DONT GIVE CODE. FOR JAVA CONSOLE APP. STEP BY STEP. DONT PROVIDE ALL STEPS NOW ONLY. GIVE HINT ONE BY ONE
+
+
+}  --my java mentor has said not to use AI for java console based, oops collection based, no db project. please guide or give hints in words. dont give code unless asked.
