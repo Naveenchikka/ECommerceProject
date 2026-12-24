@@ -28,15 +28,15 @@ public class CartService {
 
         Product product = productRepository.getProductById(productId);
 
-        if (product == null) {
             try {
+            	if (product == null) {
                 throw new ProductNotFoundException(
                         "Product not found");
+            	}
             } catch (ProductNotFoundException e) {
                 System.out.println(e.getMessage());
                 return;
             }
-        }
 
         CartItem existingItem =
                 cartRepository.getCartItemById(customerId, productId);

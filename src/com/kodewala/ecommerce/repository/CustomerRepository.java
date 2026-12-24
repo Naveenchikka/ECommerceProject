@@ -3,6 +3,7 @@ package com.kodewala.ecommerce.repository;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.kodewala.ecommerce.exception.InvalidCredentialsException;
 import com.kodewala.ecommerce.model.Customer;
 import com.kodewala.ecommerce.model.LoginResponse;
 import com.kodewala.ecommerce.model.Product;
@@ -22,22 +23,27 @@ public class CustomerRepository {
 
 	public LoginResponse logIn(String customerName, String password) {
 
-		System.out.println("Logging In");
+		try {
+			System.out.println("Logging You In...\n");
 
-		for (Customer customer : cusMap.values()) {
+			for (Customer customer : cusMap.values()) {
 
-			if (customer.getCustomerName().equals(customerName) && customer.getPassword().equals(password)) {
+				if (customer.getCustomerName().equals(customerName) && customer.getPassword().equals(password)) {
 
-				System.out.println("Login Verified");
+					System.out.println("Login Verified");
 
-				return new LoginResponse(true, customer.getCustomerId());
+					return new LoginResponse(true, customer.getCustomerId());
+				}
 			}
+
+			throw new InvalidCredentialsException("\nInvalid Credentials, Login Failed.");
+		} catch (Exception e) {
+			e.getMessage();
+			System.out.println("Please enter the right details\n");
+
+			return new LoginResponse(false, 0);
 		}
 
-		System.out.println("Login failed.");
-		System.out.println("Please enter the right details\n");
-				
-		return new LoginResponse(false, 0);
 	}
 
 	public boolean register(Customer customer) {
@@ -47,7 +53,7 @@ public class CustomerRepository {
 			if (element.getCustomerName().equals(customer.getCustomerName())
 					&& element.getPassword().equals(customer.getPassword())) {
 				System.out.println("Already registered");
-				System.out.println("Please Log in");
+				System.out.println("Please log in");
 				return registerSuccess;
 			}
 		}

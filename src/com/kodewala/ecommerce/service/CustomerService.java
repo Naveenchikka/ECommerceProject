@@ -21,10 +21,6 @@ public class CustomerService {
         return cusRepo.logIn(customerName,password);
     }
 
-    public void logOut() {
-        System.out.println("Placing order");
-    }
-
 	public boolean register() {
         System.out.println("Enter details to register");
         System.out.println("Enter your name");
@@ -41,35 +37,7 @@ public class CustomerService {
         Customer customer = new Customer(1, customerName, email, mobileNo, password, address);
         return cusRepo.register(customer);
     }
-
-	public void addToCart() {
-        System.out.println("Adding product to cart");
-    }
-
-    public void placeOrder() {
-        System.out.println("Placing order");
-    }
-
-	public void cancelOrder() {
-        System.out.println("Placing order");
-    }
 	
-	public void deleteFromCart() {
-        System.out.println("Adding product to cart");
-    }
-
-    public void viewCart() {
-        System.out.println("Placing order");
-    }
-
-	public void calculateCartTotalVale() {
-        System.out.println("Adding product to cart");
-    }
-
-    public void clearCart() {
-        System.out.println("Placing order");
-    }
-
 	public void displayCustomers() {
 		cusRepo.displayCustomers();
 	}

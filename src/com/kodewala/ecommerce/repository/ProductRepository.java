@@ -19,6 +19,7 @@ public class ProductRepository {
 		productList.add(new Product(nextProductId++, "Mechanical Keyboard", "Accessories", 3500, 18, "Redragon"));
 		productList.add(new Product(nextProductId++, "Samsung Monitor", "Computer", 15000, 7, "Samsung"));
 		productList.add(new Product(nextProductId++, "JBL Speaker", "Audio", 4000, 14, "JBL"));
+		productList.add(new Product(nextProductId++, "iPhone 17 pro", "Electronics", 100000, 0, "Apple"));
 	}
 	
 	public void addProduct(Product product) {

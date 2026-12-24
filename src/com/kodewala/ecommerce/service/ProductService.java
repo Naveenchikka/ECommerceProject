@@ -28,8 +28,14 @@ public class ProductService {
 		System.out.println("product brand");
 		String productBrand = scanner.nextLine();
 
-		if (productName.isBlank() || productBrand.isBlank() || productCatagory.isBlank() || productQuantity < 0) {
-			throw new ProductDetailsException("Please fill in all required fields.");
+		try {
+			if (productName.isBlank() || productBrand.isBlank() || productCatagory.isBlank() || productQuantity < 0) {
+				throw new ProductDetailsException("Please fill in all required fields.");
+			}
+		} catch (Exception e) {
+			// TODO: handle exception
+			e.getMessage();
+			return;
 		}
 
 		Product product = new Product(1, productName, productCatagory, productPrice, productQuantity, productBrand);

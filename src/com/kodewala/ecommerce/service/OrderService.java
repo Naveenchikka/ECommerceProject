@@ -5,21 +5,29 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
+import com.kodewala.ecommerce.exception.InsufficientStockException;
+import com.kodewala.ecommerce.exception.OrderNotFoundException;
+import com.kodewala.ecommerce.exception.ProductNotFoundException;
 import com.kodewala.ecommerce.model.CartItem;
 import com.kodewala.ecommerce.model.Order;
 import com.kodewala.ecommerce.model.OrderStatus;
+import com.kodewala.ecommerce.model.Product;
 import com.kodewala.ecommerce.repository.CartRepository;
 import com.kodewala.ecommerce.repository.OrderRepository;
+import com.kodewala.ecommerce.repository.ProductRepository;
 
 public class OrderService {
 
 	private OrderRepository orderRepository;
 	private CartRepository cartRepository;
+	private ProductRepository productRepository;
+	
 	Scanner scanner = new Scanner(System.in);
 
-	public OrderService(CartRepository cartRepository, OrderRepository orderRepository) {
+	public OrderService(CartRepository cartRepository, OrderRepository orderRepository, ProductRepository productRepository) {
 		this.cartRepository = cartRepository;
 		this.orderRepository = orderRepository;
+		this.productRepository = productRepository;
 	}
 	
 	public void displayOrders() {
@@ -60,6 +68,21 @@ public class OrderService {
         double orderAmount = 0;
 
 		 for (CartItem item : cartItems) {
+			 
+			    Product product = productRepository.getProductById(item.getProductId());
+			    
+			    try {
+					if (product == null) {
+						throw new ProductNotFoundException(item.getProductName() + " not found.");
+					}
+					else if(product.getProductQuantity() <= item.getQuantity())
+					{
+						throw new InsufficientStockException(item.getProductName() + " has insufficient stock");
+					}
+				} catch (Exception e) {
+					System.out.println(e.getMessage());
+				}
+			    
 	            System.out.println(item.toString());
 	            orderAmount += item.getTotalPrice();
 	        }
@@ -88,11 +111,15 @@ public class OrderService {
 	public void viewMyOrders(int customerId) {
 		// TODO Auto-generated method stub
 		 List<Order> orders = orderRepository.getOrdersByCustomerId(customerId);
-		 
-		 if (orders.isEmpty()) {
-	            System.out.println("No orders found");
-	            return;
-	        }
+		
+		 try {
+			 if (orders.isEmpty()) {
+		            throw new OrderNotFoundException("No orders found");
+		        }
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return;
+		}
 		 
 		 System.out.println("\nMy Orders");
 
