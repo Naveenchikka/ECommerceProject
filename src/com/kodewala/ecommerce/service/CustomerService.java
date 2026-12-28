@@ -6,6 +6,12 @@ import com.kodewala.ecommerce.model.Customer;
 import com.kodewala.ecommerce.model.LoginResponse;
 import com.kodewala.ecommerce.repository.CustomerRepository;
 
+import java.util.Scanner;
+
+import com.kodewala.ecommerce.model.Customer;
+import com.kodewala.ecommerce.model.LoginResponse;
+import com.kodewala.ecommerce.repository.CustomerRepository;
+
 public class CustomerService {
 
     private CustomerRepository cusRepo = new CustomerRepository();

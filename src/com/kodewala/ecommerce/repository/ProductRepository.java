@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import com.kodewala.ecommerce.model.Product;
 
+import java.util.ArrayList;
+import java.util.List;
+import com.kodewala.ecommerce.model.Product;
+
 public class ProductRepository {
 
 	static List<Product> productList = new ArrayList<Product>();

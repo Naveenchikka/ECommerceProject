@@ -1,5 +1,15 @@
 
+
 package com.kodewala.ecommerce.service;
+
+import java.util.List;
+import java.util.Scanner;
+
+import com.kodewala.ecommerce.exception.ProductNotFoundException;
+import com.kodewala.ecommerce.model.CartItem;
+import com.kodewala.ecommerce.model.Product;
+import com.kodewala.ecommerce.repository.CartRepository;
+import com.kodewala.ecommerce.repository.ProductRepository;
 
 import java.util.List;
 import java.util.Scanner;

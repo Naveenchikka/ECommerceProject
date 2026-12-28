@@ -8,6 +8,14 @@ import com.kodewala.ecommerce.exception.ProductNotFoundException;
 import com.kodewala.ecommerce.model.Product;
 import com.kodewala.ecommerce.repository.ProductRepository;
 
+import java.util.List;
+import java.util.Scanner;
+
+import com.kodewala.ecommerce.exception.ProductDetailsException;
+import com.kodewala.ecommerce.exception.ProductNotFoundException;
+import com.kodewala.ecommerce.model.Product;
+import com.kodewala.ecommerce.repository.ProductRepository;
+
 public class ProductService {
 
 	private ProductRepository productRepository = new ProductRepository();
